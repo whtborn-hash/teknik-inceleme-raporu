@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teknik İnceleme Raporu Düzenleyici</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div>
+            <strong>Rapor Düzenleyici</strong>
+            <span>Teknik İnceleme / Veri Çıkartma</span>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>Belge Kimliği</h2>
+          <label>Evrak kayıt numarası
+            <input id="recordNumber" value="293" />
+          </label>
+          <label>Evrak tarihi
+            <input id="recordDate" value="13.11.2026" />
+          </label>
+          <label>Rapor numarası
+            <input id="reportNumber" value="260293" />
+          </label>
+          <label>Soruşturma numarası
+            <input id="caseNumber" value="2026/24216" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Gönderim Bilgileri</h2>
+          <label>Gönderen makam
+            <input id="sender" value="Manisa Cumhuriyet Başsavcılığı" />
+          </label>
+          <label>İlgili yazı tarihi
+            <input id="letterDate" value="12.11.2026" />
+          </label>
+          <label>Mahkeme karar tarihi
+            <input id="courtDate" value="12.11.2026" />
+          </label>
+          <label>Mahkeme karar bilgisi
+            <input id="courtDecision" value="2026/7553 D.İş" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>İnceleme Bilgileri</h2>
+          <label>Geliş tarihi
+            <input id="arrivalDate" value="13.11.2026" />
+          </label>
+          <label>İnceleme tarihi
+            <input id="inspectionDate" value="13.11.2026" />
+          </label>
+          <label>İnceleme konusu
+            <input id="subject" value="Uyuşturucu" />
+          </label>
+          <label>Şahıs
+            <input id="personName" value="MEHMET KÜLÜK" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Bulgular</h2>
+          <label>İncelemeye verilen bulgu
+            <textarea id="findings" rows="4">1 Adet Cep Telefonu
+1 Adet Sim Kartı</textarea>
+          </label>
+          <label>Lahika 1
+            <textarea id="annexOne" rows="3">64 GB USB Bellek (Kopyalar Ve İçerikler) — 1 Adet</textarea>
+          </label>
+          <label>Lahika 2
+            <textarea id="annexTwo" rows="4">Cep Telefonu — 1 Adet
+Sim Kartı — 1 Adet
+64 GB USB Bellek (Kopyalar) — 1 Adet</textarea>
+          </label>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="toolbar">
+          <div>
+            <span class="status-dot"></span>
+            <strong>Belge önizleme</strong>
+          </div>
+          <button id="printButton" type="button">Yazdır / PDF</button>
+        </header>
+
+        <article class="paper" id="report">
+          <header class="institution">
+            <strong>T.C.</strong>
+            <strong>MANİSA VALİLİĞİ</strong>
+            <strong>MANİSA İl Jandarma Komutanlığı</strong>
+            <strong>SİBER SUÇLARLA MÜCADELE ŞUBE MÜDÜRLÜĞÜ</strong>
+            <h1>T E K N İ K &nbsp; İ N C E L E M E &nbsp; R A P O R U</h1>
+            <h2>(Veri Çıkartma “EXPORT”)</h2>
+          </header>
+
+          <section class="report-meta">
+            <div class="meta-line">
+              <span><b>EVRAK KAYIT NUMARASI:</b> <i id="previewRecordNumber">293</i></span>
+              <span id="previewRecordDate">13.11.2026</span>
+            </div>
+            <div><b>RAPOR NUMARASI:</b> <i id="previewReportNumber">260293</i></div>
+            <div><b>GÖNDEREN MAKAM:</b> <i id="previewSender">Manisa Cumhuriyet Başsavcılığı</i></div>
+            <div><b>İLGİ YAZI:</b></div>
+            <div class="indent">1- Manisa Cumhuriyet Başsavcılığının <i id="previewLetterDate">12.11.2026</i> tarih ve <i id="previewCaseNumber">2026/24216</i> soruşturma numaralı dosyası.</div>
+            <div class="indent">2- NSM Şube Müdürlüğünün 13.11.2026 Tarih ve E-30378221-270.99-55396675 Sayılı Yazısı</div>
+            <div><b>MAHKEME KARARLARI:</b> Manisa 2. Sulh Ceza Hakimliğinin <i id="previewCourtDate">12.11.2026</i> tarih ve <i id="previewCourtDecision">2026/7553 D.İş</i> sayılı kararı</div>
+          </section>
+
+          <section class="report-info">
+            <div><b>GELİŞ TARİHİ:</b> <i id="previewArrivalDate">13.11.2026</i></div>
+            <div><b>İNCELEME TARİHİ:</b> <i id="previewInspectionDate">13.11.2026</i></div>
+            <div><b>İNCELEME KONUSU:</b> <i id="previewSubject">Uyuşturucu</i></div>
+            <div><b>İNCELEMEYE VERİLEN BULGU:</b></div>
+            <ol id="previewFindings">
+              <li>1 Adet Cep Telefonu</li>
+              <li>1 Adet Sim Kartı</li>
+            </ol>
+            <div><b>KULLANILAN YAZILIMLAR:</b></div>
+            <div class="indent">1. Oxygen Forensic 18.3.1.200</div>
+            <div class="indent">2. Cellebrite UFED4 PC7.65.0.247</div>
+          </section>
+
+          <section class="report-section">
+            <h3>A. <i id="previewPersonName">MEHMET KÜLÜK</i> İsimli Şahsa Ait;</h3>
+            <ol>
+              <li>İnfinix Marka, X6725 Model, IMEI:357410273233809 Ve IMEI2:357410277975983 IMEI Numaralı Gri Gümüş Renkli 128 GB Cep Telefonu</li>
+              <li>Vodafone Logolu Ve ICCID:8990029300954054834 ICCID Numaralı Sim Kartı</li>
+            </ol>
+          </section>
+
+          <section class="report-section">
+            <h3>İNCELEME ve ANALİZ:</h3>
+            <p>Manisa İl Jandarma Komutanlığı Siber Suçlarla Mücadele Şube Müdürlüğü tarafından sayısal bulguların adli kopyaları alınarak içerik çıkarma (export) işlemleri yapılmaktadır.</p>
+            <p>Dijital materyallere ait Cihaz İçeriği ve Veri Dosyalarına ait ekran görüntüleri aşağıda sunulmuştur. İncelenmek üzere tarafımıza gönderilen dijital materyaller laboratuvarımızda bulunan adli bilişim yazılımları ile incelenmektedir.</p>
+          </section>
+
+          <section class="report-section">
+            <h3>A.1-<i id="previewPersonNameTwo">MEHMET KÜLÜK</i> İSİMLİ ŞAHSA AİT; İNFİNİX MARKA, X6725 MODEL, IMEI:357410273233809 VE IMEI2:357410277975983 IMEI NUMARALI GRİ GÜMÜŞ RENKLİ 128 GB CEP TELEFONU</h3>
+            <div class="device-block">
+              <p><b>Cihaz Bilgisi:</b></p>
+              <p><b>Çıkarma Bilgisi:</b></p>
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>A.2-<i id="previewPersonNameThree">MEHMET KÜLÜK</i> İSİMLİ ŞAHSA AİT; VODAFONE LOGOLU VE ICCID:8990029300954054834 ICCID NUMARALI SİM KARTI</h3>
+            <div class="device-block">
+              <p><b>Cihaz Bilgisi :</b></p>
+              <p><b>Çıkarma Bilgisi:</b></p>
+            </div>
+          </section>
+
+          <section class="report-section">
+            <h3>AÇIKLAMALAR:</h3>
+            <ol>
+              <li>Lahika-1’deki taşınabilir bellekte bulunan “Kopyalar” isimli klasör, adli kopyaları içermekte olup adli kopyalar sadece Adli Bilişim Yazılımları ile açılabilmektedir.</li>
+              <li>Lahika-1’deki taşınabilir bellekte bulunan “İçerikler” isimli klasör, adli kopyalara ait tüm verileri içermektedir.</li>
+              <li>Sayısal bulgulara ait adli kopyalar Lahika’da yazılı veri depolama ortamına kaydedilmiştir.</li>
+            </ol>
+          </section>
+
+          <section class="report-section">
+            <h3>LAHİKALAR:</h3>
+            <div><b>Lahika-1:</b> Savcılık için hazırlanan delil bulgu poşeti</div>
+            <ul id="previewAnnexOne">
+              <li>64 GB USB Bellek (Kopyalar Ve İçerikler) — 1 Adet</li>
+            </ul>
+            <div><b>Lahika-2:</b> <i id="previewPersonNameFour">MEHMET KÜLÜK</i>’a ait delillerin ve kopyaların bulunduğu delil bulgu poşeti</div>
+            <ul id="previewAnnexTwo">
+              <li>Cep Telefonu — 1 Adet</li>
+              <li>Sim Kartı — 1 Adet</li>
+              <li>64 GB USB Bellek (Kopyalar) — 1 Adet</li>
+            </ul>
+          </section>
+        </article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
